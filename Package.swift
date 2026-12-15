@@ -7,11 +7,13 @@ import PackageDescription
 // build/generated/autolinking/libs/IdscanSdk in the app.
 // SwiftPM targets are single-language, so IDScan's vendored Swift wrapper
 // (ios/IDScanIDParser.swift) builds in its own target, IdscanSdkParser.
+// The Obj-C target is IdscanSdkModule, not IdscanSdk: SwiftPM would treat
+// ios/IdscanSdk.h as the umbrella header and reject ios/sdk and the xcodeproj next to it.
 let package = Package(
     name: "IdscanSdk",
     platforms: [.iOS(.v15)],
     products: [
-        .library(name: "IdscanSdk", targets: ["IdscanSdk"]),
+        .library(name: "IdscanSdk", targets: ["IdscanSdkModule"]),
     ],
     dependencies: [
         .package(name: "ReactNative", path: "../../../../xcframeworks"),
@@ -40,7 +42,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "IdscanSdk",
+            name: "IdscanSdkModule",
             dependencies: [
                 "IdscanSdkParser",
                 "IDScanPDFDetector",

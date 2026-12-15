@@ -65,5 +65,6 @@ let package = Package(
                 .define("NDEBUG", .when(configuration: .release)),
             ]
         ),
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )

@@ -2,7 +2,11 @@
 #import "IdscanSdk.h"
 #import "ScannerViewController.h"
 #import <AVFoundation/AVFoundation.h>
+#if SWIFT_PACKAGE
+@import IdscanSdkParser;
+#else
 #import "react_native_idscan_sdk-Swift.h"
+#endif
 
 @implementation IdscanSdk
 

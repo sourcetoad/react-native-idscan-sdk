@@ -15,6 +15,7 @@
     "ios",
     "cpp",
     "react-native-idscan-sdk.podspec",
+    "Package.swift",
     "!lib/typescript/example",
     "!android/build",
     "!ios/build",
@@ -116,6 +117,9 @@
     "tabWidth": 2,
     "trailingComma": "es5",
     "useTabs": false
+  },
+  "swiftpmConfig": {
+    "name": "IdscanSdk"
   },
   "react-native-builder-bob": {
     "source": "src",

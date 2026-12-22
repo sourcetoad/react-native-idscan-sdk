@@ -15,6 +15,10 @@ This plugins requires the following usage descriptions added to the application 
 - `NSCameraUsageDescription` specifies the reason for your app to access the device’s camera.
 - `NSPhotoLibraryUsageDescription` specifies the reason for your app to access the user’s photo library.
 
+### Swift Package Manager (preview)
+
+This library ships a `Package.swift`, so apps that use React Native's SwiftPM mode (`npx react-native spm add`, React Native >= 0.88) autolink it with no extra step. The IDScan frameworks (`IDScanPDFDetector`, `IDScanMRZDetector`, `IDScanIDParserNative`) are linked and embedded automatically, with no Podfile or Xcode step. The manifest assumes React Native's default SwiftPM layout; custom `--output` / `--xcframeworks-path` options of the autolinking script are not supported. CocoaPods apps are unaffected.
+
 ## Android Setup
 
 - Insert the following into the project `AndroidManifest.xml` to request camera permission.
